@@ -10,7 +10,7 @@
 #  dspinellis
 #  fdl <Frederic.Lehobey@proxience.com>
 #  lapolis
-# 2020-08-15
+# 2024-12-19
 # License : CC0 1.0 Universal
 
 """
@@ -217,8 +217,8 @@ class tracker:
         if self.mysql_cur:
             print("saving data to db...")
             # Example query
-            query = ("INSERT INTO `imsi` (`tmsi1`, `tmsi2`, `imsi`,`mcc`, `mnc`, `lac`, `cell_id`, `stamp`, `deviceid`) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)")
-            arg = (tmsi1, tmsi2, imsi, mcc, mnc, lac, cell, now, "rtl")
+            query = ("INSERT INTO `imsi` (`tmsi1`, `tmsi2`, `imsi`,`mcc`, `mnc`, `lac`, `cell_id`, `stamp`, `imsibrand`, `imsicountry`, `imsioperator`, `deviceid`) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
+            arg = (tmsi1, tmsi2, imsi, mcc, mnc, lac, cell, now, imsibrand, imsicountry, imsioperator, "rtl")
             self.mysql_cur.execute(query, arg)
             self.mysql_con.commit()
 
@@ -291,7 +291,7 @@ class tracker:
                 if tmsi1 and tmsi1 not in self.tmsis:
                     do_print = True
                     self.tmsis[tmsi1] = ""
-                if tmsi1 and tmsi1 not in self.tmsis:
+                if tmsi2 and tmsi2 not in self.tmsis:
                     do_print = True
                     self.tmsis[tmsi2] = ""
                 if do_print:
